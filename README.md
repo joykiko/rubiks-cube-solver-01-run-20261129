@@ -53,6 +53,14 @@ Random scrambles drawn exactly like the competition generator (16–18 moves, no
 - **Beat the baseline**: 698,800 > 564,967 on the practice set (the scored set is drawn after the
   deadline; the same generator distribution was used for the 100-scramble test above).
 
+## Running it
+
+Run `node main.ts` with Node 22. It reads every instance directory under `MAKEFUN_INPUT_DIR`
+(default `/input`), expecting a `cube.txt` of 54 facelets in U R F D L B order in each, and writes the
+matching `solution.txt` under `MAKEFUN_OUTPUT_DIR` (default `/output`). A solved cube gets an empty
+solution line; every other cube gets one half-turn-metric move string, and a second run over the same
+input produces byte-identical files.
+
 ## Honest weakness
 
 Two-phase decompositions bottom out around 19 moves on these shallow scrambles, while the cubes' optimal
